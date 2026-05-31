@@ -1,3 +1,4 @@
 [submodule "external/keycloak"]
 	path = external/keycloak
 	url = https://github.com/keycloak/keycloak.git
+	branch = release/26.6
