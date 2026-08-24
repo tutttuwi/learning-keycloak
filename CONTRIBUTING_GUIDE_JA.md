@@ -32,16 +32,16 @@
 
 ### 1.2 提供する主要機能
 
-| カテゴリ | 機能 | 公式ガイド |
-|----------|------|----------|
-| 認証 | OIDC, OAuth 2.0, SAML 2.0 | [securing-apps](https://www.keycloak.org/guides#securing-apps) |
-| 認可 | Fine-grained Authorization (UMA 2.0) | [Authorization Services Guide](https://www.keycloak.org/docs/latest/authorization_services/) |
-| User Federation | LDAP, Kerberos, SSSD, ipa-tuura | [Server Admin: User Federation](https://www.keycloak.org/docs/latest/server_admin/#_user-storage-federation) |
-| Identity Brokering | Social IdP (Google, GitHub等), OIDC/SAML IdP | [Server Admin: Identity Brokering](https://www.keycloak.org/docs/latest/server_admin/#_identity_broker) |
-| アカウント管理 | Account Console, セルフサービス | [Account Console](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-user-account_server_administration_guide) |
-| 管理 | Admin Console, Admin REST API | [Server Admin Guide](https://www.keycloak.org/docs/latest/server_admin/) |
-| イベント / 監査 | Event Listener, Admin Events | [Events Guide](https://www.keycloak.org/docs/latest/server_admin/#configuring-auditing-to-track-events) |
-| 拡張 | SPI による Provider 実装 | [Server Developer Guide](https://www.keycloak.org/docs/latest/server_development/) |
+| カテゴリ           | 機能                                         | 公式ガイド                                                                                                                       |
+| ------------------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 認証               | OIDC, OAuth 2.0, SAML 2.0                    | [securing-apps](https://www.keycloak.org/guides#securing-apps)                                                                   |
+| 認可               | Fine-grained Authorization (UMA 2.0)         | [Authorization Services Guide](https://www.keycloak.org/docs/latest/authorization_services/)                                     |
+| User Federation    | LDAP, Kerberos, SSSD, ipa-tuura              | [Server Admin: User Federation](https://www.keycloak.org/docs/latest/server_admin/#_user-storage-federation)                     |
+| Identity Brokering | Social IdP (Google, GitHub等), OIDC/SAML IdP | [Server Admin: Identity Brokering](https://www.keycloak.org/docs/latest/server_admin/#_identity_broker)                          |
+| アカウント管理     | Account Console, セルフサービス              | [Account Console](https://www.keycloak.org/docs/latest/server_admin/#assembly-managing-user-account_server_administration_guide) |
+| 管理               | Admin Console, Admin REST API                | [Server Admin Guide](https://www.keycloak.org/docs/latest/server_admin/)                                                         |
+| イベント / 監査    | Event Listener, Admin Events                 | [Events Guide](https://www.keycloak.org/docs/latest/server_admin/#configuring-auditing-to-track-events)                          |
+| 拡張               | SPI による Provider 実装                     | [Server Developer Guide](https://www.keycloak.org/docs/latest/server_development/)                                               |
 
 ### 1.3 設計思想（Vision）
 
@@ -60,33 +60,33 @@
 
 ### 2.1 トップレベル ディレクトリ
 
-| ディレクトリ | 役割 | 重要度 |
-|-------------|------|--------|
-| [server-spi/](external/keycloak/server-spi/) | 公開 SPI (外部プロバイダ開発者向け) | ★★★ |
-| [server-spi-private/](external/keycloak/server-spi-private/) | 内部 SPI (Keycloak コア用) | ★★★ |
-| [services/](external/keycloak/services/) | サーバの中核ロジック (REST endpoint, 認証, 認可, ブローカ等) | ★★★ |
-| [model/](external/keycloak/model/) | ストレージ層 (JPA, Infinispan, storage) | ★★★ |
-| [core/](external/keycloak/core/) | 共通のドメインモデル・JSON 表現 | ★★ |
-| [common/](external/keycloak/common/) | ユーティリティ・共通ライブラリ | ★ |
-| [crypto/](external/keycloak/crypto/) | 暗号化（FIPS含む） | ★★ |
-| [authz/](external/keycloak/authz/) | 認可エンジン (UMA, ABAC, RBAC) のコア | ★★★ |
-| [authzen/](external/keycloak/authzen/) | AuthZEN (新しい認可仕様) | ★ |
-| [federation/](external/keycloak/federation/) | LDAP / Kerberos / SSSD / ipa-tuura | ★★ |
-| [saml-core/](external/keycloak/saml-core/) / [saml-core-api/](external/keycloak/saml-core-api/) | SAML プロトコル実装 | ★★ |
-| [scim/](external/keycloak/scim/) | SCIM 2.0 サポート | ★ |
-| [ssf/](external/keycloak/ssf/) | Shared Signals Framework | ★ |
-| [adapters/](external/keycloak/adapters/) | 旧 SAML アダプタ等 | ★ |
-| [rest/](external/keycloak/rest/) | REST 関連 (admin-rest 等) | ★★ |
-| [integration/](external/keycloak/integration/) | 統合用ライブラリ (client-cli, admin-client 等) | ★ |
-| [themes/](external/keycloak/themes/) | デフォルトテーマ (login, account, admin) | ★★ |
-| [quarkus/](external/keycloak/quarkus/) | Quarkus 上で動作するサーバ本体パッケージ | ★★★ |
-| [operator/](external/keycloak/operator/) | Kubernetes Operator | ★★ |
-| [js/](external/keycloak/js/) | フロントエンド (admin-ui, account-ui, admin-client) | ★★ |
-| [test-framework/](external/keycloak/test-framework/) | 新テストフレームワーク (現在の標準) | ★★★ |
-| [tests/](external/keycloak/tests/) | 新フレームワークで書かれたテスト | ★★★ |
-| [testsuite/](external/keycloak/testsuite/) | **deprecated** な Arquillian ベースのテストスイート | ★ |
-| [docs/](external/keycloak/docs/) | ビルド・テスト・寄稿用ドキュメント、guides (asciidoc) | ★★★ |
-| [distribution/](external/keycloak/distribution/) | 配布物 (zip / docker など) のパッケージ | ★ |
+| ディレクトリ                                                                                    | 役割                                                         | 重要度 |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------ |
+| [server-spi/](external/keycloak/server-spi/)                                                    | 公開 SPI (外部プロバイダ開発者向け)                          | ★★★    |
+| [server-spi-private/](external/keycloak/server-spi-private/)                                    | 内部 SPI (Keycloak コア用)                                   | ★★★    |
+| [services/](external/keycloak/services/)                                                        | サーバの中核ロジック (REST endpoint, 認証, 認可, ブローカ等) | ★★★    |
+| [model/](external/keycloak/model/)                                                              | ストレージ層 (JPA, Infinispan, storage)                      | ★★★    |
+| [core/](external/keycloak/core/)                                                                | 共通のドメインモデル・JSON 表現                              | ★★     |
+| [common/](external/keycloak/common/)                                                            | ユーティリティ・共通ライブラリ                               | ★      |
+| [crypto/](external/keycloak/crypto/)                                                            | 暗号化（FIPS含む）                                           | ★★     |
+| [authz/](external/keycloak/authz/)                                                              | 認可エンジン (UMA, ABAC, RBAC) のコア                        | ★★★    |
+| [authzen/](external/keycloak/authzen/)                                                          | AuthZEN (新しい認可仕様)                                     | ★      |
+| [federation/](external/keycloak/federation/)                                                    | LDAP / Kerberos / SSSD / ipa-tuura                           | ★★     |
+| [saml-core/](external/keycloak/saml-core/) / [saml-core-api/](external/keycloak/saml-core-api/) | SAML プロトコル実装                                          | ★★     |
+| [scim/](external/keycloak/scim/)                                                                | SCIM 2.0 サポート                                            | ★      |
+| [ssf/](external/keycloak/ssf/)                                                                  | Shared Signals Framework                                     | ★      |
+| [adapters/](external/keycloak/adapters/)                                                        | 旧 SAML アダプタ等                                           | ★      |
+| [rest/](external/keycloak/rest/)                                                                | REST 関連 (admin-rest 等)                                    | ★★     |
+| [integration/](external/keycloak/integration/)                                                  | 統合用ライブラリ (client-cli, admin-client 等)               | ★      |
+| [themes/](external/keycloak/themes/)                                                            | デフォルトテーマ (login, account, admin)                     | ★★     |
+| [quarkus/](external/keycloak/quarkus/)                                                          | Quarkus 上で動作するサーバ本体パッケージ                     | ★★★    |
+| [operator/](external/keycloak/operator/)                                                        | Kubernetes Operator                                          | ★★     |
+| [js/](external/keycloak/js/)                                                                    | フロントエンド (admin-ui, account-ui, admin-client)          | ★★     |
+| [test-framework/](external/keycloak/test-framework/)                                            | 新テストフレームワーク (現在の標準)                          | ★★★    |
+| [tests/](external/keycloak/tests/)                                                              | 新フレームワークで書かれたテスト                             | ★★★    |
+| [testsuite/](external/keycloak/testsuite/)                                                      | **deprecated** な Arquillian ベースのテストスイート          | ★      |
+| [docs/](external/keycloak/docs/)                                                                | ビルド・テスト・寄稿用ドキュメント、guides (asciidoc)        | ★★★    |
+| [distribution/](external/keycloak/distribution/)                                                | 配布物 (zip / docker など) のパッケージ                      | ★      |
 
 ### 2.2 Quarkus パッケージング (重要)
 
@@ -330,19 +330,19 @@ keycloak-admin-client/
 
 実装ルート: [services/src/main/java/org/keycloak/authentication/](external/keycloak/services/src/main/java/org/keycloak/authentication/)
 
-| サブパッケージ | 役割 |
-|---------------|------|
-| `authenticators/browser` | ブラウザベース認証 (ユーザー名/パスワード, Cookie, OTP, WebAuthn等) |
-| `authenticators/directgrant` | Resource Owner Password Credentials Grant |
-| `authenticators/client` | クライアント認証 (client_secret, JWT, mTLS) |
-| `authenticators/broker` | IdP ブローカリング時のフロー |
-| `authenticators/conditional` | 条件付きステップ (Role, User Attribute等) |
-| `authenticators/x509` | クライアント証明書認証 |
-| `authenticators/sessionlimits` | セッション数制限 |
-| `requiredactions` | "Required Actions" (パスワード更新, 利用規約同意等) |
-| `forms` | フォームベース認証 (Registration, Reset Password) |
-| `actiontoken` | 各種 Action Token (招待, メール確認等) |
-| `otp` | OTP (TOTP/HOTP) ロジック |
+| サブパッケージ                 | 役割                                                                |
+| ------------------------------ | ------------------------------------------------------------------- |
+| `authenticators/browser`       | ブラウザベース認証 (ユーザー名/パスワード, Cookie, OTP, WebAuthn等) |
+| `authenticators/directgrant`   | Resource Owner Password Credentials Grant                           |
+| `authenticators/client`        | クライアント認証 (client_secret, JWT, mTLS)                         |
+| `authenticators/broker`        | IdP ブローカリング時のフロー                                        |
+| `authenticators/conditional`   | 条件付きステップ (Role, User Attribute等)                           |
+| `authenticators/x509`          | クライアント証明書認証                                              |
+| `authenticators/sessionlimits` | セッション数制限                                                    |
+| `requiredactions`              | "Required Actions" (パスワード更新, 利用規約同意等)                 |
+| `forms`                        | フォームベース認証 (Registration, Reset Password)                   |
+| `actiontoken`                  | 各種 Action Token (招待, メール確認等)                              |
+| `otp`                          | OTP (TOTP/HOTP) ロジック                                            |
 
 SPI 定義側: [server-spi-private/src/main/java/org/keycloak/authentication/](external/keycloak/server-spi-private/src/main/java/org/keycloak/authentication/)
 
@@ -362,12 +362,12 @@ SPI 定義側: [server-spi-private/src/main/java/org/keycloak/authentication/](e
 
 実装ルート: [services/src/main/java/org/keycloak/protocol/](external/keycloak/services/src/main/java/org/keycloak/protocol/)
 
-| プロトコル | パッケージ | 関連仕様 |
-|-----------|-----------|---------|
-| OIDC / OAuth 2.0 | `oidc/`, `oauth2/` | [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749), [OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html) |
-| SAML 2.0 | `saml/` + [saml-core/](external/keycloak/saml-core/) | SAML 2.0 Profiles |
-| OID4VC (Verifiable Credentials) | `oid4vc/` | OpenID for Verifiable Credentials |
-| Docker Registry v2 | `docker/` | Docker Registry Auth Spec |
+| プロトコル                      | パッケージ                                           | 関連仕様                                                                                                               |
+| ------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| OIDC / OAuth 2.0                | `oidc/`, `oauth2/`                                   | [RFC 6749](https://www.rfc-editor.org/rfc/rfc6749), [OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html) |
+| SAML 2.0                        | `saml/` + [saml-core/](external/keycloak/saml-core/) | SAML 2.0 Profiles                                                                                                      |
+| OID4VC (Verifiable Credentials) | `oid4vc/`                                            | OpenID for Verifiable Credentials                                                                                      |
+| Docker Registry v2              | `docker/`                                            | Docker Registry Auth Spec                                                                                              |
 
 OIDC 関連の重要パッケージ:
 - `oidc/endpoints/` ... `TokenEndpoint`, `AuthorizationEndpoint`, `UserInfoEndpoint`, `LogoutEndpoint` 等
@@ -378,15 +378,15 @@ OIDC 関連の重要パッケージ:
 
 実装ルート: [services/src/main/java/org/keycloak/broker/](external/keycloak/services/src/main/java/org/keycloak/broker/)
 
-| パッケージ | 役割 |
-|-----------|------|
-| `oidc/` | 汎用 OIDC ブローカ |
-| `saml/` | 汎用 SAML ブローカ |
-| `oauth/` | OAuth2 (非 OIDC) ベース |
-| `kubernetes/` | Kubernetes Service Account |
-| `spiffe/` | SPIFFE |
-| `jwtauthorizationgrant/` | JWT Bearer 形式 |
-| `provider/` | ブローカ共通 SPI 実装 |
+| パッケージ               | 役割                       |
+| ------------------------ | -------------------------- |
+| `oidc/`                  | 汎用 OIDC ブローカ         |
+| `saml/`                  | 汎用 SAML ブローカ         |
+| `oauth/`                 | OAuth2 (非 OIDC) ベース    |
+| `kubernetes/`            | Kubernetes Service Account |
+| `spiffe/`                | SPIFFE                     |
+| `jwtauthorizationgrant/` | JWT Bearer 形式            |
+| `provider/`              | ブローカ共通 SPI 実装      |
 
 ソーシャル IdP は別パッケージ: [services/src/main/java/org/keycloak/social/](external/keycloak/services/src/main/java/org/keycloak/social/) (`google`, `github`, `facebook`, `microsoft`, `gitlab`, `linkedin`, `bitbucket`, `paypal`, `instagram`, `openshift`, `stackoverflow`, `twitter`)
 
@@ -394,12 +394,12 @@ OIDC 関連の重要パッケージ:
 
 実装ルート: [federation/](external/keycloak/federation/)
 
-| ディレクトリ | 機能 |
-|--------------|------|
-| `federation/ldap/` | LDAP / Active Directory 連携 |
-| `federation/kerberos/` | Kerberos / SPNEGO 認証 |
-| `federation/sssd/` | SSSD (Linux PAM) 経由 |
-| `federation/ipatuura/` | ipa-tuura (FreeIPA) |
+| ディレクトリ           | 機能                         |
+| ---------------------- | ---------------------------- |
+| `federation/ldap/`     | LDAP / Active Directory 連携 |
+| `federation/kerberos/` | Kerberos / SPNEGO 認証       |
+| `federation/sssd/`     | SSSD (Linux PAM) 経由        |
+| `federation/ipatuura/` | ipa-tuura (FreeIPA)          |
 
 SPI: `org.keycloak.storage.UserStorageProvider` (server-spi)
 
@@ -409,11 +409,11 @@ SPI: `org.keycloak.storage.UserStorageProvider` (server-spi)
 
 実装ルート: [model/](external/keycloak/model/)
 
-| ディレクトリ | 役割 |
-|--------------|------|
-| `model/jpa/` | JPA (Hibernate) ベースの実装 (RDB 永続化) |
-| `model/infinispan/` | キャッシュ層 (Realm/User/Session/Login Failure) |
-| `model/storage/`, `model/storage-private/`, `model/storage-services/` | ストレージ抽象化 |
+| ディレクトリ                                                          | 役割                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------- |
+| `model/jpa/`                                                          | JPA (Hibernate) ベースの実装 (RDB 永続化)       |
+| `model/infinispan/`                                                   | キャッシュ層 (Realm/User/Session/Login Failure) |
+| `model/storage/`, `model/storage-private/`, `model/storage-services/` | ストレージ抽象化                                |
 
 データベースマイグレーション: Liquibase を使用。新規スキーマ変更の手順は [docs/updating-database-schema.md](external/keycloak/docs/updating-database-schema.md)。
 
@@ -462,23 +462,23 @@ Keycloakは **SPI (Service Provider Interface)** を中心に拡張される設�
 
 [server-spi/](external/keycloak/server-spi/) と [server-spi-private/](external/keycloak/server-spi-private/) に定義されています。代表的なもの:
 
-| SPI | 用途 |
-|-----|------|
-| `UserStorageProvider` | 外部ユーザーストア連携 (LDAP 等) |
-| `Authenticator` / `AuthenticatorFactory` | 認証ステップの実装 |
-| `RequiredActionProvider` | "Required Action" の追加 |
-| `IdentityProvider` | 外部 IdP の追加 |
-| `ProtocolMapper` | トークン/Assertion へのクレーム追加 |
-| `EventListenerProvider` | イベント受信 (audit log等) |
-| `LoginFormsProvider` | ログインフォーム描画 (通常FreeMarker) |
-| `ThemeProvider` / `Theme` | テーマ |
-| `ClientStorageProvider` | 外部クライアントストア |
-| `KeyProvider` | 署名鍵 |
-| `RealmResourceProvider` | カスタム REST エンドポイント |
-| `Policy` / `PolicyProvider` | 認可ポリシー |
-| `PasswordHashProvider` | パスワードハッシュアルゴリズム |
-| `UserProfileProvider` | User Profile管理 |
-| `ClientPolicyConditionProvider` / `ClientPolicyExecutorProvider` | Client Policy (FAPI等) |
+| SPI                                                              | 用途                                  |
+| ---------------------------------------------------------------- | ------------------------------------- |
+| `UserStorageProvider`                                            | 外部ユーザーストア連携 (LDAP 等)      |
+| `Authenticator` / `AuthenticatorFactory`                         | 認証ステップの実装                    |
+| `RequiredActionProvider`                                         | "Required Action" の追加              |
+| `IdentityProvider`                                               | 外部 IdP の追加                       |
+| `ProtocolMapper`                                                 | トークン/Assertion へのクレーム追加   |
+| `EventListenerProvider`                                          | イベント受信 (audit log等)            |
+| `LoginFormsProvider`                                             | ログインフォーム描画 (通常FreeMarker) |
+| `ThemeProvider` / `Theme`                                        | テーマ                                |
+| `ClientStorageProvider`                                          | 外部クライアントストア                |
+| `KeyProvider`                                                    | 署名鍵                                |
+| `RealmResourceProvider`                                          | カスタム REST エンドポイント          |
+| `Policy` / `PolicyProvider`                                      | 認可ポリシー                          |
+| `PasswordHashProvider`                                           | パスワードハッシュアルゴリズム        |
+| `UserProfileProvider`                                            | User Profile管理                      |
+| `ClientPolicyConditionProvider` / `ClientPolicyExecutorProvider` | Client Policy (FAPI等)                |
 
 ### 4.2 Provider 実装の基本手順
 
@@ -645,7 +645,7 @@ PR 前のチェックリスト:
 
       Closes #1234
 
-      Signed-off-by: Tomoaki Tsutsui <t.tsutsui9117@gmail.com>
+      Signed-off-by: Taro Tanaka <taro.tanaka@gmail.com>
       ```
 
 ### 7.2 新規コントリビュータ向け制約
@@ -696,7 +696,7 @@ PR にドキュメント変更を含めることが要求されます。詳細: 
 
 ### Phase 0: ユーザー視点で動かしてみる（1〜3日）
 
-- [ ] [Keycloak Getting Started](https://www.keycloak.org/guides#getting-started) を読み、ローカルで `bin/kc.sh start-dev` 実行。
+- [x] [Keycloak Getting Started](https://www.keycloak.org/guides#getting-started) を読み、ローカルで `bin/kc.sh start-dev` 実行。
 - [ ] Admin Console から Realm / Client / User / Group / Role を作成。
 - [ ] サンプルアプリ ([Keycloak QuickStarts](https://github.com/keycloak/keycloak-quickstarts)) を動かして OIDC ログインを体験。
 - [ ] SAML/Authorization Service もそれぞれ最低 1 シナリオ動かす。
@@ -704,6 +704,189 @@ PR にドキュメント変更を含めることが要求されます。詳細: 
 **読むべきドキュメント**:
 - [Server Administration Guide](https://www.keycloak.org/docs/latest/server_admin/)
 - [Securing Applications Guide](https://www.keycloak.org/docs/latest/securing_apps/)
+
+#### デフォルトクライアント定義
+
+Admin Console から Realm を新規作成すると、上記 6 件のクライアントが自動で登録される。これらはアプリケーション用のクライアントではなく、Keycloak 自身の UI や管理 API が内部で利用する **システムクライアント** である。実装は [`RealmManager.createRealm()`](external/keycloak/services/src/main/java/org/keycloak/services/managers/RealmManager.java) が `setupAccountManagement` / `setupRealmAdminManagement` / `setupBrokerService` / `setupAdminConsole` / `setupAdminCli` を順に呼び出して作成する。
+
+| Client ID              | Name                   | Type           | Description | Home URL                                   |
+| :--------------------- | :--------------------- | :------------- | :---------- | :----------------------------------------- |
+| account                | Account                | OpenID Connect | —           | http://localhost:8091/realms/demo/account/ |
+| account-console        | Account Console        | OpenID Connect | —           | http://localhost:8091/realms/demo/account/ |
+| admin-cli              | Admin CLI              | OpenID Connect | —           | —                                          |
+| broker                 | Broker                 | OpenID Connect | —           | —                                          |
+| realm-management       | Realm Management       | OpenID Connect | —           | —                                          |
+| security-admin-console | Security Admin Console | OpenID Connect | —           | http://localhost:8091/admin/demo/console/  |
+
+各クライアントの役割:
+
+| Client ID                | 主な用途                                                                       | 補足                                                                                                                                                                                                                                   |
+| :----------------------- | :----------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `account`                | アカウント管理用の **クライアントロール** を保持する                           | `manage-account` / `view-profile` / `manage-consent` など、エンドユーザーが自分のプロファイルやセッションを操作するためのロールを定義する。Public クライアントで、直接ログイン画面を提供するというより「権限の置き場」として機能する。 |
+| `account-console`        | **Account Console**（エンドユーザー向けセルフサービス UI）の OIDC クライアント | `/realms/{realm}/account/` で動作する SPA がこのクライアント ID でログインする。PKCE (S256) 必須。`account` クライアントのロールをスコープマッピングで参照する。                                                                       |
+| `admin-cli`              | **Admin CLI**（`kcadm.sh` など）向けクライアント                               | Standard Flow は無効、Direct Access Grants（Resource Owner Password 相当）が有効。CLI から Admin REST API を叩くときのトークン取得に使う。                                                                                             |
+| `broker`                 | **Identity Brokering**（外部 IdP 連携）の内部サービス用                        | Bearer-only。ソーシャルログインや外部 OIDC/SAML IdP とのブローカリング処理で、トークン読み取りなどの内部ロールを保持する。通常は UI から直接触らない。                                                                                 |
+| `realm-management`       | **Realm 管理権限**（クライアントロール）の置き場                               | Bearer-only。`realm-admin` / `manage-users` / `view-clients` など、Admin REST API の認可に使うロールを定義する。Realm 管理者ユーザーには `realm-management` の `realm-admin` ロールが付与される。                                      |
+| `security-admin-console` | **Admin Console**（管理者向け UI）の OIDC クライアント                         | `/admin/{realm}/console/` で動作する SPA がこのクライアント ID でログインする。PKCE (S256) 必須。取得したアクセストークンに `realm-management` のロールが載り、管理 API 呼び出しの認可に使われる。                                     |
+
+**学習時のポイント**:
+
+- 自作アプリを保護するときは、これらとは別に **独自の Client**（例: `my-app`）を作成する。デフォルトクライアントをアプリの `client_id` に流用しない。
+- 6 件とも削除・大幅変更は非推奨。特に `realm-management` のロール構成を壊すと Admin Console や Admin REST API が使えなくなる。
+- `master` Realm では `realm-management` は作成されない（`master` 固有の管理クライアントが `master` Realm 側に別途作られる）。
+- テストコード [`RealmCreateTest.createRealmEmpty`](external/keycloak/tests/base/src/test/java/org/keycloak/tests/admin/realm/RealmCreateTest.java) が、空の Realm 作成後にこの 6 クライアントが揃うことを検証している。
+
+#### Initial Access Token
+
+**Initial Access Token** は、Keycloak の **Client Registration Service**（クライアント動的登録 API）で新しいクライアントを作成するための、使い捨ての認証トークンである。Admin Console で管理者が手動登録する代わりに、開発者や CI/CD パイプラインが **Realm 管理者アカウントを持たずに** クライアントだけを登録できるようにする仕組み。
+
+公式: [Using the client registration service](https://www.keycloak.org/guides#securing-apps) / [Client Registration CLI](https://www.keycloak.org/guides#securing-apps)
+
+##### 3 種類のトークンの違い
+
+Client Registration Service を呼ぶとき、認証には次のいずれかを使う（トークンなしの匿名登録も Client Registration Policies で可能だが、本番では非推奨）。
+
+| トークン                      | 発行元                                                   | できること                                                                                   |
+| :---------------------------- | :------------------------------------------------------- | :------------------------------------------------------------------------------------------- |
+| **Bearer Token**              | 通常の OIDC トークン（ユーザー or Service Account）      | `realm-management` の `create-client` 等の権限に応じて、クライアントの作成・参照・更新・削除 |
+| **Initial Access Token**      | Admin Console の **Clients → Initial access token** タブ | **クライアントの新規作成のみ**（参照・更新・削除は不可）                                     |
+| **Registration Access Token** | クライアント作成時のレスポンスに含まれる                 | その **特定クライアント** の参照・更新・削除                                                 |
+
+典型的な流れ:
+
+```
+管理者が Initial Access Token を発行
+    ↓
+開発者がトークンを使って POST /realms/{realm}/clients-registrations/default
+    ↓
+レスポンスに Registration Access Token が返る
+    ↓
+以降は Registration Access Token でそのクライアントを管理
+```
+
+##### 主な属性
+
+- **有効期限** — 作成時に秒数で指定可能（0 なら無期限）。
+- **作成可能クライアント数** — トークンで作成できるクライアントの上限を設定できる。
+- **許可 Web Origins** — ブラウザからの動的登録（CORS）を許可するオリジンを指定可能。
+- **トークン値は作成時のみ表示** — 保存後は再取得できない。紛失したら削除して再発行する。
+
+トークン種別は JWT の `type` クレームが `InitialAccessToken` になる（実装: [`ClientRegistrationTokenUtils`](external/keycloak/services/src/main/java/org/keycloak/services/clientregistration/ClientRegistrationTokenUtils.java)）。
+
+##### 作成手順（Admin Console）
+
+1. Realm を選択 → **Clients** → **Initial access token** タブ
+2. **Create** をクリック
+3. 有効期限・作成可能クライアント数・許可 Web Origins を設定（任意）
+4. **Save** 後に表示されるトークン値をコピー（この画面を閉じると二度と見られない）
+
+Admin REST API からも発行できる: `POST /admin/realms/{realm}/clients-initial-access`
+
+##### 利用例（curl）
+
+```bash
+curl -X POST \
+  -H "Authorization: bearer <INITIAL_ACCESS_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"clientId": "my-app", "name": "My App", "publicClient": true, "redirectUris": ["http://localhost:3000/*"]}' \
+  "http://localhost:8091/realms/demo/clients-registrations/default"
+```
+
+レスポンスの JSON に `registrationAccessToken` が含まれるので、クライアント更新・削除時はこちらを使う。
+
+##### `admin-cli` との関係
+
+Client Registration CLI（`kcreg`）はデフォルトで `admin-cli` クライアントで認証する。ユーザーに `realm-management` の `create-client` 等が付いていれば Initial Access Token なしで登録できる。権限を付けない場合は **Initial Access Token が必須** で、トークンなしの操作は `403 Forbidden` になる。
+
+##### 学習時のポイント
+
+- Phase 0 で Admin Console から Client を手動作成するのと対になる概念。本番では動的登録を使うチーム向けの仕組み。
+- Initial Access Token は「クライアント作成権限の一時的な委譲」であり、Realm 全体の管理権限ではない。
+- 本番では有効期限・作成数上限を必ず設定し、不要になったトークンは Admin Console から削除する。
+- 作成後に返る **Registration Access Token** と混同しないこと。後者は個別クライアント専用の管理トークンである。
+
+#### Client Registration
+
+**Client Registration** は、Admin Console や Admin REST API を使わずに、**Client Registration Service**（動的クライアント登録 API）経由でクライアントを作成・更新・削除する仕組み全体を指す。Admin Console では **Clients → Client registration** タブから、登録時の制約（**Client Registration Policies**）を設定する。
+
+公式: [Using the client registration service](https://www.keycloak.org/guides#securing-apps) / [Client Policies（Server Admin）](https://www.keycloak.org/docs/latest/server_admin/#_client_policies)
+
+前節の [Initial Access Token](#initial-access-token) はこの仕組みの認証手段のひとつ。ここではサービス全体とポリシー設定に焦点を当てる。
+
+##### Client Registration Service の概要
+
+アプリや CI/CD が Keycloak にクライアント定義を登録する REST API。エンドポイントのベースパスは次のとおり。
+
+```
+/realms/{realm}/clients-registrations/{provider}
+```
+
+| Provider | 形式 | 主な用途 |
+| :------- | :--- | :------- |
+| `default` | Keycloak Client Representation (JSON) | Admin Console と同等の詳細設定が可能。作成・参照・更新・削除すべて対応 |
+| `openid-connect` | OIDC Client Metadata (JSON) | [OIDC Dynamic Client Registration](https://openid.net/specs/openid-connect-registration-1_0.html) 準拠 |
+| `install` | Adapter Configuration (JSON) | Java/JavaScript アダプター用設定の取得（GET のみ） |
+| `saml2-entity-descriptor` | SAML Entity Descriptor (XML) | SAML クライアントの作成のみ（GET/PUT/DELETE は `default` を使う） |
+
+Discovery エンドポイント（`/realms/{realm}/.well-known/openid-configuration`）の `registration_endpoint` からも URL を確認できる。
+
+##### 2 つの登録モード
+
+| モード | 認証 | 典型ユースケース |
+| :----- | :--- | :--------------- |
+| **Authenticated** | Initial Access Token / Bearer Token / Registration Access Token | 管理者がトークンを発行して開発者に渡す、Service Account から CI/CD が登録する |
+| **Anonymous** | トークン不要 | OIDC Dynamic Client Registration の匿名登録。ポリシーで厳しく制限しないと危険 |
+
+匿名登録で作成したクライアントにも **Registration Access Token** が返るが、その後の更新・削除リクエストも **Anonymous Policy** の対象になる（Trusted Hosts 等の制約が引き続き適用される）。
+
+Realm 作成時にデフォルトポリシーが自動登録される（実装: [`DefaultClientRegistrationPolicies`](external/keycloak/services/src/main/java/org/keycloak/services/clientregistration/policy/DefaultClientRegistrationPolicies.java)）。
+
+##### Client Registration Policies（Admin Console の設定）
+
+**Clients → Client registration → Client Registration Policies** で、**Anonymous** 用と **Authenticated** 用のポリシーをそれぞれ管理する。リクエスト種別ごとに複数ポリシーが順に評価され、違反すると登録・更新が拒否される。
+
+**デフォルトで有効なポリシー（Anonymous）**:
+
+| ポリシー | デフォルト動作 | 意味 |
+| :------- | :------------- | :--- |
+| Trusted Hosts | 信頼ホスト **未設定**（= 実質ブロック） | リクエスト送信元 IP の逆引きと、クライアントの Redirect URI 等が許可リストに一致する必要がある。未設定のため **匿名登録はデフォルトで事実上無効** |
+| Consent Required | 有効 | 新規クライアントに Consent Required を強制 |
+| Full Scope Disabled | 有効 | `Full Scope Allowed` を無効化 |
+| Max Clients Limit | 上限 **200** | Realm 内クライアント数が上限以上なら拒否 |
+| Allowed Protocol Mapper Types | ホワイトリストあり | 許可された Protocol Mapper 種別のみ登録可能 |
+| Allowed Client Scopes | Realm Default Scopes のみ許可 | 任意スコープはホワイトリスト未設定のため不可 |
+| Allowed Registration Web Origins | **未設定** | ブラウザからの CORS 登録を許可する Web Origin |
+
+**デフォルトで有効なポリシー（Authenticated）**:
+
+Anonymous 用の Trusted Hosts / Consent Required / Full Scope Disabled / Max Clients Limit は **含まれない**。Protocol Mapper・Client Scopes・Registration Web Origins の 3 ポリシーのみ。
+
+##### 主なポリシー実装一覧
+
+| ポリシー | 概要 |
+| :------- | :--- |
+| **Trusted Hosts** | 信頼ホスト・ドメインのホワイトリスト。リクエスト元とクライアント URI の両方を検証 |
+| **Consent Required** | 新規クライアントに同意画面を必須化 |
+| **Protocol Mappers** | 登録可能な Protocol Mapper 実装をホワイトリストで制限 |
+| **Client Scopes** | 割り当て可能な Client Scope をホワイトリストで制限 |
+| **Full Scope Disabled** | `Full Scope Allowed` の無効化を強制 |
+| **Max Clients** | Realm 内の最大クライアント数を制限 |
+| **Client Disabled** | 新規クライアントを無効状態で作成（管理者の手動有効化が必要）。デフォルトでは未使用 |
+| **Allowed Registration Web Origins** | ブラウザ経由の動的登録で許可する Web Origin |
+
+##### Client Policies との関係
+
+Keycloak はより汎用的な **Client Policies**（Clients → Client policies）も提供しており、Dynamic Client Registration 以外（Admin Console での作成、トークンリクエスト時など）にも適用できる。現状は Client Registration Policies と **併用** され、両方の条件を満たす必要がある。
+
+公式ドキュメントでは Client Registration Policies は将来的に Client Policies に統合・廃止予定とされている。新規設計では Client Policies を優先的に検討する。
+
+##### 学習時のポイント
+
+- Phase 0 で Admin Console から手動作成するクライアントと、API 経由で動的登録するクライアントは **同じ `ClientModel` になる**。違いは登録経路と適用されるポリシーだけ。
+- ローカル学習では Initial Access Token + `default` provider の curl が最もわかりやすい。匿名登録を試す場合は Trusted Hosts に `localhost` を追加する必要がある。
+- 本番では匿名登録は原則無効（Trusted Hosts 未設定のまま）か、Trusted Hosts / Max Clients / Client Disabled を組み合わせて厳格に制限する。
+- Client Registration CLI（`kcreg.sh`）はこの API のラッパー。設定ファイル（`~/.keycloak/kcreg.config`）に Registration Access Token を保持する。
+- ソースコードを読む場合は [`services/src/main/java/org/keycloak/services/clientregistration/`](external/keycloak/services/src/main/java/org/keycloak/services/clientregistration/) と [`clientregistration/policy/`](external/keycloak/services/src/main/java/org/keycloak/services/clientregistration/policy/) から入るとよい。
 
 ### Phase 1: アーキテクチャ理解（3〜7日）
 
@@ -847,51 +1030,51 @@ PR にドキュメント変更を含めることが要求されます。詳細: 
 
 ### 10.1 利用者向け
 
-| ドキュメント | URL |
-|-------------|-----|
-| Getting Started | https://www.keycloak.org/guides#getting-started |
-| Server Administration Guide | https://www.keycloak.org/docs/latest/server_admin/ |
-| Securing Applications Guide | https://www.keycloak.org/docs/latest/securing_apps/ |
-| Authorization Services Guide | https://www.keycloak.org/docs/latest/authorization_services/ |
-| Upgrading Guide | https://www.keycloak.org/docs/latest/upgrading/ |
-| Release Notes | https://www.keycloak.org/docs/latest/release_notes/ |
-| Server Configuration | https://www.keycloak.org/guides#server |
-| Operator Guide | https://www.keycloak.org/guides#operator |
-| High Availability Guide | https://www.keycloak.org/guides#high-availability |
-| Observability Guide | https://www.keycloak.org/guides#observability |
-| Admin REST API | https://www.keycloak.org/docs-api/latest/rest-api/index.html |
-| Account REST API | https://www.keycloak.org/docs-api/latest/account-api/index.html |
+| ドキュメント                 | URL                                                             |
+| ---------------------------- | --------------------------------------------------------------- |
+| Getting Started              | https://www.keycloak.org/guides#getting-started                 |
+| Server Administration Guide  | https://www.keycloak.org/docs/latest/server_admin/              |
+| Securing Applications Guide  | https://www.keycloak.org/docs/latest/securing_apps/             |
+| Authorization Services Guide | https://www.keycloak.org/docs/latest/authorization_services/    |
+| Upgrading Guide              | https://www.keycloak.org/docs/latest/upgrading/                 |
+| Release Notes                | https://www.keycloak.org/docs/latest/release_notes/             |
+| Server Configuration         | https://www.keycloak.org/guides#server                          |
+| Operator Guide               | https://www.keycloak.org/guides#operator                        |
+| High Availability Guide      | https://www.keycloak.org/guides#high-availability               |
+| Observability Guide          | https://www.keycloak.org/guides#observability                   |
+| Admin REST API               | https://www.keycloak.org/docs-api/latest/rest-api/index.html    |
+| Account REST API             | https://www.keycloak.org/docs-api/latest/account-api/index.html |
 
 ### 10.2 開発者向け
 
-| ドキュメント | URL |
-|-------------|-----|
-| Server Developer Guide | https://www.keycloak.org/docs/latest/server_development/ |
-| Java SPI Javadoc | https://www.keycloak.org/docs-api/latest/javadocs/index.html |
+| ドキュメント           | URL                                                          |
+| ---------------------- | ------------------------------------------------------------ |
+| Server Developer Guide | https://www.keycloak.org/docs/latest/server_development/     |
+| Java SPI Javadoc       | https://www.keycloak.org/docs-api/latest/javadocs/index.html |
 
 ### 10.3 コミュニティ
 
-| リソース | URL |
-|---------|-----|
-| GitHub | https://github.com/keycloak/keycloak |
+| リソース            | URL                                                               |
+| ------------------- | ----------------------------------------------------------------- |
+| GitHub              | https://github.com/keycloak/keycloak                              |
 | Discussions (ideas) | https://github.com/keycloak/keycloak/discussions/categories/ideas |
-| Issues | https://github.com/keycloak/keycloak/issues |
-| User mailing list | https://groups.google.com/d/forum/keycloak-user |
-| Dev mailing list | https://groups.google.com/d/forum/keycloak-dev |
-| Slack #keycloak | https://cloud-native.slack.com/archives/C056HC17KK9 |
-| Slack #keycloak-dev | https://cloud-native.slack.com/archives/C056XU905S6 |
-| Community Meetings | https://www.keycloak.org/community |
-| Design Docs | https://github.com/keycloak/keycloak-community/tree/main/design |
+| Issues              | https://github.com/keycloak/keycloak/issues                       |
+| User mailing list   | https://groups.google.com/d/forum/keycloak-user                   |
+| Dev mailing list    | https://groups.google.com/d/forum/keycloak-dev                    |
+| Slack #keycloak     | https://cloud-native.slack.com/archives/C056HC17KK9               |
+| Slack #keycloak-dev | https://cloud-native.slack.com/archives/C056XU905S6               |
+| Community Meetings  | https://www.keycloak.org/community                                |
+| Design Docs         | https://github.com/keycloak/keycloak-community/tree/main/design   |
 
 ### 10.4 関連プロジェクト
 
-| プロジェクト | URL |
-|-------------|-----|
-| QuickStarts (サンプル) | https://github.com/keycloak/keycloak-quickstarts |
-| Node.js Adapter | https://github.com/keycloak/keycloak-nodejs-connect |
-| Benchmark | https://github.com/keycloak/keycloak-benchmark |
-| Community Design Docs | https://github.com/keycloak/keycloak-community |
-| Web (keycloak.org) | https://github.com/keycloak/keycloak-web |
+| プロジェクト           | URL                                                 |
+| ---------------------- | --------------------------------------------------- |
+| QuickStarts (サンプル) | https://github.com/keycloak/keycloak-quickstarts    |
+| Node.js Adapter        | https://github.com/keycloak/keycloak-nodejs-connect |
+| Benchmark              | https://github.com/keycloak/keycloak-benchmark      |
+| Community Design Docs  | https://github.com/keycloak/keycloak-community      |
+| Web (keycloak.org)     | https://github.com/keycloak/keycloak-web            |
 
 ---
 
@@ -929,60 +1112,60 @@ OIDC/OAuth まわりは仕様レベルで読む必要があります:
 
 ### 11.3 内部ドキュメント (本リポジトリ内)
 
-| ファイル | 内容 |
-|---------|------|
-| [README.md](external/keycloak/README.md) | プロジェクト概要 |
-| [CONTRIBUTING.md](external/keycloak/CONTRIBUTING.md) | コントリビュート方針 |
-| [GOVERNANCE.md](external/keycloak/GOVERNANCE.md) | ガバナンス |
-| [MAINTAINERS.md](external/keycloak/MAINTAINERS.md) | メンテナ一覧 |
-| [PR-CHECKLIST.md](external/keycloak/PR-CHECKLIST.md) | PR マージ前チェック |
-| [SECURITY-INSIGHTS.yml](external/keycloak/SECURITY-INSIGHTS.yml) | セキュリティ情報 |
-| [docs/building.md](external/keycloak/docs/building.md) | ビルド手順 |
-| [docs/tests.md](external/keycloak/docs/tests.md) | テスト実行 |
-| [docs/tests-development.md](external/keycloak/docs/tests-development.md) | テスト作成方針 |
-| [docs/tests-db.md](external/keycloak/docs/tests-db.md) | DB テスト |
-| [docs/tests-oidc-conformance.md](external/keycloak/docs/tests-oidc-conformance.md) | OIDCコンフォーマンス |
-| [docs/bug-triage.md](external/keycloak/docs/bug-triage.md) | バグトリアージ |
-| [docs/translation.md](external/keycloak/docs/translation.md) | 翻訳 |
-| [docs/updating-database-schema.md](external/keycloak/docs/updating-database-schema.md) | DB スキーマ変更 |
-| [docs/updating-server-config.md](external/keycloak/docs/updating-server-config.md) | サーバ設定追加 |
-| [docs/transient-users.md](external/keycloak/docs/transient-users.md) | Transient ユーザ機能 |
-| [docs/fips.md](external/keycloak/docs/fips.md) | FIPS モード |
-| [docs/cncf.md](external/keycloak/docs/cncf.md) | CNCF 情報 |
-| [docs/documentation/README.md](external/keycloak/docs/documentation/README.md) | ドキュメント執筆 |
-| [docs/dependency-license-information.md](external/keycloak/docs/dependency-license-information.md) | 依存ライセンス |
-| [quarkus/README.md](external/keycloak/quarkus/README.md) | Quarkus パッケージ |
-| [operator/README.md](external/keycloak/operator/README.md) | Operator |
-| [js/CODING_GUIDELINES.md](external/keycloak/js/CODING_GUIDELINES.md) | JS コード規約 |
-| [test-framework/docs/README.md](external/keycloak/test-framework/docs/README.md) | 新テストフレームワーク |
-| [tests/docs/README.md](external/keycloak/tests/docs/README.md) | 新テストの構成 |
-| [testsuite/DEPRECATED.md](external/keycloak/testsuite/DEPRECATED.md) | 旧 testsuite の扱い |
+| ファイル                                                                                           | 内容                   |
+| -------------------------------------------------------------------------------------------------- | ---------------------- |
+| [README.md](external/keycloak/README.md)                                                           | プロジェクト概要       |
+| [CONTRIBUTING.md](external/keycloak/CONTRIBUTING.md)                                               | コントリビュート方針   |
+| [GOVERNANCE.md](external/keycloak/GOVERNANCE.md)                                                   | ガバナンス             |
+| [MAINTAINERS.md](external/keycloak/MAINTAINERS.md)                                                 | メンテナ一覧           |
+| [PR-CHECKLIST.md](external/keycloak/PR-CHECKLIST.md)                                               | PR マージ前チェック    |
+| [SECURITY-INSIGHTS.yml](external/keycloak/SECURITY-INSIGHTS.yml)                                   | セキュリティ情報       |
+| [docs/building.md](external/keycloak/docs/building.md)                                             | ビルド手順             |
+| [docs/tests.md](external/keycloak/docs/tests.md)                                                   | テスト実行             |
+| [docs/tests-development.md](external/keycloak/docs/tests-development.md)                           | テスト作成方針         |
+| [docs/tests-db.md](external/keycloak/docs/tests-db.md)                                             | DB テスト              |
+| [docs/tests-oidc-conformance.md](external/keycloak/docs/tests-oidc-conformance.md)                 | OIDCコンフォーマンス   |
+| [docs/bug-triage.md](external/keycloak/docs/bug-triage.md)                                         | バグトリアージ         |
+| [docs/translation.md](external/keycloak/docs/translation.md)                                       | 翻訳                   |
+| [docs/updating-database-schema.md](external/keycloak/docs/updating-database-schema.md)             | DB スキーマ変更        |
+| [docs/updating-server-config.md](external/keycloak/docs/updating-server-config.md)                 | サーバ設定追加         |
+| [docs/transient-users.md](external/keycloak/docs/transient-users.md)                               | Transient ユーザ機能   |
+| [docs/fips.md](external/keycloak/docs/fips.md)                                                     | FIPS モード            |
+| [docs/cncf.md](external/keycloak/docs/cncf.md)                                                     | CNCF 情報              |
+| [docs/documentation/README.md](external/keycloak/docs/documentation/README.md)                     | ドキュメント執筆       |
+| [docs/dependency-license-information.md](external/keycloak/docs/dependency-license-information.md) | 依存ライセンス         |
+| [quarkus/README.md](external/keycloak/quarkus/README.md)                                           | Quarkus パッケージ     |
+| [operator/README.md](external/keycloak/operator/README.md)                                         | Operator               |
+| [js/CODING_GUIDELINES.md](external/keycloak/js/CODING_GUIDELINES.md)                               | JS コード規約          |
+| [test-framework/docs/README.md](external/keycloak/test-framework/docs/README.md)                   | 新テストフレームワーク |
+| [tests/docs/README.md](external/keycloak/tests/docs/README.md)                                     | 新テストの構成         |
+| [testsuite/DEPRECATED.md](external/keycloak/testsuite/DEPRECATED.md)                               | 旧 testsuite の扱い    |
 
 ---
 
 ## 付録: 用語集（簡略）
 
-| 用語 | 説明 |
-|------|------|
-| Realm | テナント単位の管理境界 (ユーザ/クライアント/ロール/フローを保持) |
-| Client | Realm 内のアプリ (Service Provider) |
-| Client Scope | クライアント間で共有する scope/mapper の集合 |
-| Role | RBAC のロール (Realm レベル / Client レベル) |
-| Group | ユーザのグループ。属性/ロール継承可 |
-| User Federation | 外部ユーザストア連携 (LDAP 等) |
-| Identity Brokering | 外部 IdP (Google/SAML 等) からの認証受け入れ |
-| Required Action | ユーザ次回ログイン時に強制実行されるアクション (パスワード変更等) |
-| Action Token | URL 経由で起動する一時的なアクション (招待・メール確認等) |
-| Authentication Flow | 認証ステップの組み合わせ |
-| Protocol Mapper | トークン/Assertion に claim を付与 |
-| Authorization Service | Keycloak の細粒度認可機能 (UMA 2.0 ベース) |
-| Resource | 認可対象 (Authorization Service) |
-| Scope | リソースに対する操作種別 |
-| Policy | 認可判断ルール (Role/Time/JS/Aggregate 等) |
-| Permission | リソース x スコープ x ポリシー の組合せ |
-| SPI | Service Provider Interface (拡張ポイント) |
-| KeycloakSession | リクエストスコープのコンテキスト |
-| Provider / Factory | SPI 実装 (Factory はシングルトン) |
+| 用語                  | 説明                                                              |
+| --------------------- | ----------------------------------------------------------------- |
+| Realm                 | テナント単位の管理境界 (ユーザ/クライアント/ロール/フローを保持)  |
+| Client                | Realm 内のアプリ (Service Provider)                               |
+| Client Scope          | クライアント間で共有する scope/mapper の集合                      |
+| Role                  | RBAC のロール (Realm レベル / Client レベル)                      |
+| Group                 | ユーザのグループ。属性/ロール継承可                               |
+| User Federation       | 外部ユーザストア連携 (LDAP 等)                                    |
+| Identity Brokering    | 外部 IdP (Google/SAML 等) からの認証受け入れ                      |
+| Required Action       | ユーザ次回ログイン時に強制実行されるアクション (パスワード変更等) |
+| Action Token          | URL 経由で起動する一時的なアクション (招待・メール確認等)         |
+| Authentication Flow   | 認証ステップの組み合わせ                                          |
+| Protocol Mapper       | トークン/Assertion に claim を付与                                |
+| Authorization Service | Keycloak の細粒度認可機能 (UMA 2.0 ベース)                        |
+| Resource              | 認可対象 (Authorization Service)                                  |
+| Scope                 | リソースに対する操作種別                                          |
+| Policy                | 認可判断ルール (Role/Time/JS/Aggregate 等)                        |
+| Permission            | リソース x スコープ x ポリシー の組合せ                           |
+| SPI                   | Service Provider Interface (拡張ポイント)                         |
+| KeycloakSession       | リクエストスコープのコンテキスト                                  |
+| Provider / Factory    | SPI 実装 (Factory はシングルトン)                                 |
 
 ---
 

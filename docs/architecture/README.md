@@ -5,6 +5,7 @@ Keycloak のアーキテクチャに関する知識を蓄積する場所です�
 ## このフォルダのノート
 
 - [module-map.md](module-map.md) … トップレベル モジュール構成マップ（どのディレクトリが何を担うか）
+- [identity-first-login-flow.md](identity-first-login-flow.md) … Identity-first ログインフローの Admin Console 設定手順
 
 ## 既存ガイドの関連章（CONTRIBUTING_GUIDE_JA.md）
 
